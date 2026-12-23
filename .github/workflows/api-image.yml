@@ -1,0 +1,28 @@
+name: Imagen de la API
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch: # agrega el botón "Run workflow"
+
+permissions:
+  contents: read
+  packages: write # permiso para publicar en ghcr.io
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }} # GitHub lo crea solo, no configuras nada
+
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: true
+          tags: ghcr.io/ericksolar/pet-walking-api:v${{ github.run_number }}
