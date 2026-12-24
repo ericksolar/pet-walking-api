@@ -2,7 +2,7 @@ name: Imagen de la API
 
 on:
   push:
-    branches: [master]
+    branches: [master, develop]
   workflow_dispatch: # agrega el botón "Run workflow"
 
 permissions:
@@ -25,4 +25,5 @@ jobs:
         with:
           context: .
           push: true
-          tags: ghcr.io/ericksolar/pet-walking-api:v${{ github.run_number }}
+          # master → v12 (producción) | otras ramas → dev-12 (pruebas)
+          tags: ghcr.io/ericksolar/pet-walking-api:${{ github.ref_name == 'master' && 'v' || 'dev-' }}${{ github.run_number }}
