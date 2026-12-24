@@ -38,7 +38,7 @@ public class SecurityConfig {
                 .cors(Customizer.withDefaults()) // usa el bean corsConfigurationSource de abajo
                 .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers(HttpMethod.POST, "/api/auth/login").permitAll()
+                        .requestMatchers(HttpMethod.POST, "/api/auth/login", "/api/auth/refresh", "/api/auth/logout").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/users").permitAll() // registro
                         .requestMatchers(HttpMethod.GET, "/api/walkers").permitAll() // catálogo
                         .requestMatchers("/error").permitAll() // si no, los errores 400/404 salen como 401
